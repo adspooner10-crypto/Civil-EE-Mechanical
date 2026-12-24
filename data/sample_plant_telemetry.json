@@ -1,0 +1,110 @@
+{
+  "duct_bank": {
+    "facility": "Carrollton Water Plant & Drainage Feeder Corridor",
+    "vault_id": "MH-14B",
+    "duct_x_ft": 100.0,
+    "duct_y_ft": 50.0,
+    "duct_depth_ft": 6.5,
+    "voltage_kv": 13.8,
+    "nominal_ampacity_a": 480.0,
+    "soil_thermal_resistivity_c_cm_w": 135.0,
+    "duct_fill_ratio": 0.55,
+    "vault_water_depth_in": 18.0,
+    "vault_height_in": 96.0,
+    "sump_cycles_per_day": 28,
+    "sump_run_minutes_per_cycle": 11.0,
+    "differential_settlement_in": 1.4,
+    "splice_age_years": 22.0,
+    "nearby_utilities": [
+      {
+        "utility_id": "FM-48-NORTH",
+        "utility_type": "sewer_force_main",
+        "x_ft": 102.0,
+        "y_ft": 50.5,
+        "depth_ft": 7.0,
+        "diameter_in": 48.0
+      },
+      {
+        "utility_id": "WM-30-MAIN",
+        "utility_type": "water_main",
+        "x_ft": 106.0,
+        "y_ft": 52.0,
+        "depth_ft": 5.5,
+        "diameter_in": 30.0
+      }
+    ]
+  },
+  "substation_envelope": {
+    "facility": "Drainage Pump Station #6",
+    "substation_id": "SUB-DPS6-WEST",
+    "switchgear_floor_elev_ft": 4.2,
+    "base_flood_elev_ft": 5.5,
+    "forecast_surge_elev_ft": 4.0,
+    "floodgate_seal_health_pct": 72.0,
+    "largest_transformer_oil_gal": 3200.0,
+    "containment_basin_area_sqft": 360.0,
+    "containment_wall_height_ft": 1.8,
+    "design_25yr_24hr_rain_in": 10.2,
+    "oil_water_separator_turbidity_ntu": 34.0,
+    "pad_crack_width_mm": 2.1,
+    "pad_spalling_area_pct": 11.0,
+    "nec_working_clearance_in": 42.0,
+    "system_voltage_v": 4160,
+    "room_relative_humidity_pct": 71.0
+  },
+  "pump_interface": {
+    "facility": "East Bank Wastewater Treatment Plant — Headworks",
+    "pump_unit_id": "RAW-SEWAGE-PUMP-03",
+    "wet_well_h2s_ppm": 48.0,
+    "dry_room_h2s_ppm": 2.3,
+    "ambient_temp_c": 31.0,
+    "concrete_cover_remaining_mm": 24.0,
+    "wall_seal_moisture_detected": true,
+    "motor_vibration_mm_s": 6.4,
+    "foundation_tilt_mm_per_m": 0.85,
+    "anchor_bolt_torque_loss_pct": 22.0,
+    "vfd_current_imbalance_pct": 3.8,
+    "vfd_thd_pct": 9.1,
+    "gantry_crane_certified": false
+  },
+  "grounding_corrosion": {
+    "facility": "Main Switchyard & Treated-Water Transmission Header",
+    "yard_id": "SWYD-115KV-A",
+    "soil_resistivity_ohm_m": 32.0,
+    "measured_grid_resistance_ohm": 1.75,
+    "fault_current_ka": 22.0,
+    "fault_clearing_time_s": 0.5,
+    "gravel_depth_in": 4.5,
+    "gravel_contamination_pct": 62.0,
+    "pipe_to_soil_potential_mv_cse": -740.0,
+    "stray_current_shift_mv": 135.0,
+    "drainage_ponding_detected": true,
+    "grid_bounds_ft": [0.0, 0.0, 140.0, 90.0],
+    "planned_excavations": [
+      {
+        "work_order_id": "WO-2026-4412",
+        "x_ft": 65.0,
+        "y_ft": 40.0,
+        "depth_ft": 4.0
+      }
+    ]
+  },
+  "power_gen_access": {
+    "facility": "Carrollton Captive Power Complex",
+    "power_plant_id": "TURBINE-HALL-4",
+    "online_generation_mw": 48.0,
+    "peak_pumping_demand_mw": 41.0,
+    "largest_unit_mw": 16.0,
+    "legacy_25hz_dependency_pct": 32.0,
+    "storm_probability_72hr_pct": 45.0,
+    "turbine_foundation_vib_mm_s": 4.8,
+    "foundation_natural_freq_shift_pct": 6.2,
+    "cooling_intake_diff_head_ft": 2.7,
+    "fuel_dike_crack_detected": true,
+    "mobile_transformer_gross_tons": 92.0,
+    "access_road_bearing_capacity_tons": 100.0,
+    "soil_saturation_pct": 78.0,
+    "overhead_line_clearance_ft": 17.5,
+    "overhead_line_kv": 115.0
+  }
+}
