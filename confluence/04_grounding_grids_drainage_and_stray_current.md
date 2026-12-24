@@ -17,17 +17,17 @@ Substation electrical safety and buried water-main longevity are tightly coupled
 - **Automated Actions:** Dispatches IEEE 81 fall-of-potential testing, deep-driven ground rod augmentation, CP rectifier tuning/drainage bonds, and energized-grounding standby permits with exothermic (Cadweld) splice kits.
 
 ## Civil
-- **AI Capability:** Evaluates insulating substation gravel degradation (silt/weed contamination reducing $\rho_s$), flags stormwater ponding/erosion risk, and checks planned excavation/piling coordinates against buried copper grounding loop exclusion zones.
+- **AI Capability:** Evaluates insulating substation gravel degradation (silt/weed contamination reducing ρ_s), flags stormwater ponding/erosion risk, and checks planned excavation/piling coordinates against buried copper grounding loop exclusion zones.
 - **What It Solves:** Prevents weed-choked gravel from ruining yard insulation, halts sinkholes/erosion undermining utility pads, and stops backhoes from severing live copper grounding loops.
 - **Automated Actions:** Schedules gravel stripping, geotextile placement, and 6-in washed #57 granite resurfacing; regrades yard swales (min 1.5% slope); issues mechanical dig HOLDs requiring GPR sweeps and vacuum daylighting.
 
 ## Mechanical
-- **AI Capability:** Correlates NACE pipe-to-soil potential violations ($> -850\text{ mV CSE}$) and stray-current spikes ($\ge 100\text{ mV}$) with buried ductile-iron and steel water-main corrosion risk.
+- **AI Capability:** Correlates NACE pipe-to-soil potential violations (> −850 mV CSE) and stray-current spikes (≥ 100 mV) with buried ductile-iron and steel water-main corrosion risk.
 - **What It Solves:** Prevents sudden water-main blowouts and flange-joint failures caused by unmitigated galvanic/stray-current wall loss inside plant yards.
 - **Automated Actions:** Triggers ultrasonic wall-thickness (UT) pipe scans, dielectric flange isolation kit verification, and valve-vault corrosion inspections.
 
 ---
 
 ## Architecture & Inputs
-- **Inputs:** Soil resistivity ($\Omega\cdot\text{m}$), measured grid resistance ($\Omega$), fault current (kA), clearing time (s), gravel depth & silt/weed contamination %, pipe-to-soil potential (mV CSE), stray-current shift (mV), ponding flag, grid bounding box, and planned excavation coordinates.
+- **Inputs:** Soil resistivity (Ω·m), measured grid resistance (Ω), fault current (kA), clearing time (s), gravel depth & silt/weed contamination %, pipe-to-soil potential (mV CSE), stray-current shift (mV), ponding flag, grid bounding box, and planned excavation coordinates.
 - **Outputs:** Standardized `SolutionReport` JSON (`effective_surface_rho_ohm_m`, `tolerable_touch_v`, `estimated_touch_v`, `touch_safety_margin_pct`, `cp_compliant`, `dig_conflicts`, and EE/Civil/Mechanical action lists).

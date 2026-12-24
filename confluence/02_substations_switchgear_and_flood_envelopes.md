@@ -17,7 +17,7 @@ Switchgear buildings, MCC rooms, and transformer yards must stay energized throu
 - **Automated Actions:** Stages pre-storm feeder transfers to elevated backup buses, triggers remote-racking requirements where clearances are constrained, and verifies cubicle space-heater operation.
 
 ## Civil
-- **AI Capability:** Computes exact EPA SPCC basin capacity against 110% of the largest transformer's oil volume plus 25-year, 24-hour storm freeboard; scores concrete pad crack width and spalling severity; checks ASCE 24 critical-facility freeboard ($\text{BFE} + 2\text{ ft}$).
+- **AI Capability:** Computes exact EPA SPCC basin capacity against 110% of the largest transformer's oil volume plus 25-year, 24-hour storm freeboard; scores concrete pad crack width and spalling severity; checks ASCE 24 critical-facility freeboard (BFE + 2 ft).
 - **What It Solves:** Prevents regulatory oil-spill violations, structural transformer pad failures, and floodwater intrusion through bus-duct or conduit wall penetrations.
 - **Automated Actions:** Specifies containment dike raises or remote holding vaults, epoxy structural pad restoration, floodwall elevation retrofits, and watertight bulkhead resealing.
 

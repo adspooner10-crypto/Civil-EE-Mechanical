@@ -12,14 +12,14 @@ Subsurface duct banks and electrical vaults at water and wastewater plants sit i
 ---
 
 ## EE
-- **AI Capability:** Computes real-time ampacity derating factors from soil thermal resistivity ($\rho$) and duct fill ratios, plus splice flood-fault probability based on standing water and splice age.
+- **AI Capability:** Computes real-time ampacity derating factors from soil thermal resistivity (ρ) and duct fill ratios, plus splice flood-fault probability based on standing water and splice age.
 - **What It Solves:** Prevents thermal runaway on 13.8 kV / 4.16 kV feeders, identifies submerged splices prone to partial discharge/water-treeing, and verifies electromagnetic/thermal separation near legacy 25 Hz cables.
 - **Automated Actions:** Generates feeder derating caps, parallel duct-bank load-shift recommendations, and partial-discharge inspection work orders.
 
 ## Civil
 - **AI Capability:** Runs 3D bounding-box clearance checks against GIS/BIM buried utility records and correlates differential soil settlement telemetry with conduit shear thresholds at vault wall penetrations.
 - **What It Solves:** Stops excavation strikes on undocumented sewer/water/gas lines, flags cracked or sheared conduits, and detects vault wall/joint infiltration early.
-- **Automated Actions:** Recommends vacuum hydro-excavation (potholing), fluidized thermal backfill ($\rho \le 60\text{ }^\circ\text{C}\cdot\text{cm/W}$), polyurethane grout injection, and flexible deflection couplings.
+- **Automated Actions:** Recommends vacuum hydro-excavation (potholing), fluidized thermal backfill (ρ ≤ 60 °C·cm/W), polyurethane grout injection, and flexible deflection couplings.
 
 ## Mechanical
 - **AI Capability:** Monitors vault sump pump cycle frequency and cumulative runtime to catch short-cycling, failing discharge check valves, and thermal buildup in confined vaults.

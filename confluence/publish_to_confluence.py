@@ -121,13 +121,51 @@ def _api_request(base_url: str, path: str, auth_header: str, method: str = "GET"
         return json.loads(resp.read().decode("utf-8"))
 
 
-def resolve_space_id(base_url: str, auth_header: str, space_hint: str) -> str:
-    """Resolve a Confluence v2 spaceId by key or name (e.g., 'ENG' or 'Engineering')."""
-    resp = _api_request(base_url, "/wiki/api/v2/spaces?limit=100", auth_header)
+def resolve_or_create_space_id(
+    base_url: str, auth_header: str, space_hint: str, create_key: str = "ENG"
+) -> tuple[str, str]:
+    """Resolve a Confluence v2 spaceId by key or name; create the space if missing."""
+    resp = _api_request(base_url, "/wiki/api/v2/spaces?limit=250", auth_header)
     for space in resp.get("results", []):
-        if space.get("key", "").lower() == space_hint.lower() or space.get("name", "").lower() == space_hint.lower():
-            return str(space["id"])
-    raise RuntimeError(f"Confluence space matching '{space_hint}' not found.")
+        if (
+            space.get("key", "").lower() == space_hint.lower()
+            or space.get("name", "").lower() == space_hint.lower()
+        ):
+            return str(space["id"]), str(space["key"])
+
+    # Space does not exist yet — create it via Confluence REST API v1
+    created = _api_request(
+        base_url,
+        "/wiki/rest/api/space",
+        auth_header,
+        method="POST",
+        body={
+            "key": create_key,
+            "name": space_hint,
+            "description": {
+                "plain": {
+                    "value": "Engineering workspace for Civil, Electrical (EE), and Mechanical AI solutions.",
+                    "representation": "plain",
+                }
+            },
+        },
+    )
+    print(f"Created Confluence space: {created.get('name')} (key={created.get('key')})")
+    # Fetch v2 spaceId for the newly created space
+    resp2 = _api_request(base_url, f"/wiki/api/v2/spaces?keys={urllib.parse.quote(create_key)}", auth_header)
+    results = resp2.get("results", [])
+    if not results:
+        raise RuntimeError(f"Space '{create_key}' was created but could not be resolved in v2 API.")
+    return str(results[0]["id"]), str(results[0]["key"])
+
+
+def find_existing_page(base_url: str, auth_header: str, space_id: str, title: str) -> dict | None:
+    q = urllib.parse.urlencode({"space-id": space_id, "title": title, "limit": 5})
+    resp = _api_request(base_url, f"/wiki/api/v2/pages?{q}", auth_header)
+    for page in resp.get("results", []):
+        if page.get("title") == title:
+            return page
+    return None
 
 
 def main() -> int:
@@ -156,22 +194,46 @@ def main() -> int:
 
     basic = base64.b64encode(f"{email}:{token}".encode("utf-8")).decode("ascii")
     auth_header = f"Basic {basic}"
-    space_id = resolve_space_id(base_url, auth_header, args.space)
+    space_id, space_key = resolve_or_create_space_id(base_url, auth_header, args.space)
+    print(f"Target Space: {args.space} (key={space_key}, id={space_id}) -> {base_url.rstrip('/')}/wiki/spaces/{space_key}")
 
     for fname, title in PAGES:
         xhtml = markdown_to_confluence_storage((conf_dir / fname).read_text(encoding="utf-8"))
-        payload = {
-            "spaceId": space_id,
-            "status": "current",
-            "title": title,
-            "body": {"representation": "storage", "value": xhtml},
-        }
+        existing = find_existing_page(base_url, auth_header, space_id, title)
         try:
-            created = _api_request(base_url, "/wiki/api/v2/pages", auth_header, method="POST", body=payload)
-            page_url = created.get("_links", {}).get("webui", "")
-            print(f"Published: {title} -> {base_url.rstrip('/')}/wiki{page_url}")
+            if existing:
+                next_ver = int(existing.get("version", {}).get("number", 1)) + 1
+                payload = {
+                    "id": str(existing["id"]),
+                    "status": "current",
+                    "title": title,
+                    "body": {"representation": "storage", "value": xhtml},
+                    "version": {"number": next_ver, "message": "Updated by SWB Civil/EE/Mechanical AI publisher"},
+                }
+                result = _api_request(
+                    base_url,
+                    f"/wiki/api/v2/pages/{existing['id']}",
+                    auth_header,
+                    method="PUT",
+                    body=payload,
+                )
+                action = "Updated"
+            else:
+                payload = {
+                    "spaceId": space_id,
+                    "status": "current",
+                    "title": title,
+                    "body": {"representation": "storage", "value": xhtml},
+                }
+                result = _api_request(base_url, "/wiki/api/v2/pages", auth_header, method="POST", body=payload)
+                action = "Published"
+            page_url = result.get("_links", {}).get("webui", "")
+            print(f"{action}: {title} -> {base_url.rstrip('/')}/wiki{page_url}")
         except urllib.error.HTTPError as exc:
-            print(f"Failed publishing '{title}': HTTP {exc.code} {exc.read().decode('utf-8', errors='replace')}", file=sys.stderr)
+            print(
+                f"Failed publishing '{title}': HTTP {exc.code} {exc.read().decode('utf-8', errors='replace')}",
+                file=sys.stderr,
+            )
             return 1
     return 0
 

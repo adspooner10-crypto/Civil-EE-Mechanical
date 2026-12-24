@@ -12,7 +12,7 @@ Large sewerage and water boards often operate captive steam/gas turbines, legacy
 ---
 
 ## EE
-- **AI Capability:** Validates $N-1$ generation reserve margins against peak pumping demand and 72-hour storm probability, tracks legacy 25 Hz dependency, and enforces OSHA 1926.1408 overhead energized-line clearances along crane mobilization routes.
+- **AI Capability:** Validates N−1 generation reserve margins against peak pumping demand and 72-hour storm probability, tracks legacy 25 Hz dependency, and enforces OSHA 1926.1408 overhead energized-line clearances along crane mobilization routes.
 - **What It Solves:** Prevents risky maintenance outages ahead of severe weather, reduces legacy 25 Hz single-point failures, and eliminates overhead line contact during mobile transformer swaps.
 - **Automated Actions:** Freezes planned outages during high storm risk, stages mobile diesel generation, locks 25 Hz / 60 Hz frequency changers in storm-normal mode, and coordinates energized-span de-energization/grounding for crane transit.
 
@@ -22,7 +22,7 @@ Large sewerage and water boards often operate captive steam/gas turbines, legacy
 - **Automated Actions:** Orders modal impact testing and ultrasonic pulse-velocity scans on turbine foundations, fuel-resistant polysulfide dike sealing, composite crane/bog mat deployment, and steel load-distribution plates over buried culverts.
 
 ## Mechanical
-- **AI Capability:** Monitors cooling-water intake differential head ($\ge 2.0\text{ ft}$ blockage alarm), turbine rotor/bearing vibration correlation, diesel day-tank leak sensors, and bridge-crane rail load-rating readiness.
+- **AI Capability:** Monitors cooling-water intake differential head (≥ 2.0 ft blockage alarm), turbine rotor/bearing vibration correlation, diesel day-tank leak sensors, and bridge-crane rail load-rating readiness.
 - **What It Solves:** Stops turbine trips caused by clogged river/canal intake screens or lost condenser NPSH, diesel fuel-transfer failures, and blocked transformer-bay rigging.
 - **Automated Actions:** Triggers intake traveling-screen backwash and trash-rack clearing, turbine rotor balancing and lube-oil checks, diesel interstitial leak verification, and crane boom/rail load-rating audits.
 
