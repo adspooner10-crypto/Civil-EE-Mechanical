@@ -20,7 +20,7 @@ from swb_ai_platform.solutions import (
 
 app = FastAPI(
     title="Civil / EE / Mechanical AI Platform",
-    description="Working AI diagnostic engines for Sewerage & Water Board power, civil, and mechanical infrastructure.",
+    description="Working AI diagnostic engines for water and sewer utility power, civil, and mechanical infrastructure.",
     version="0.1.0",
 )
 

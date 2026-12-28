@@ -1,6 +1,7 @@
 {
+  "_notice": "All facilities, equipment IDs and readings in this file are made up for demonstration. They do not describe any real utility or site.",
   "duct_bank": {
-    "facility": "Carrollton Water Plant & Drainage Feeder Corridor",
+    "facility": "Example Water Plant A & Feeder Corridor",
     "vault_id": "MH-14B",
     "duct_x_ft": 100.0,
     "duct_y_ft": 50.0,
@@ -35,8 +36,8 @@
     ]
   },
   "substation_envelope": {
-    "facility": "Drainage Pump Station #6",
-    "substation_id": "SUB-DPS6-WEST",
+    "facility": "Example Drainage Pump Station B",
+    "substation_id": "SUB-EXAMPLE-B",
     "switchgear_floor_elev_ft": 4.2,
     "base_flood_elev_ft": 5.5,
     "forecast_surge_elev_ft": 4.0,
@@ -53,7 +54,7 @@
     "room_relative_humidity_pct": 71.0
   },
   "pump_interface": {
-    "facility": "East Bank Wastewater Treatment Plant — Headworks",
+    "facility": "Example Wastewater Plant C — Headworks",
     "pump_unit_id": "RAW-SEWAGE-PUMP-03",
     "wet_well_h2s_ppm": 48.0,
     "dry_room_h2s_ppm": 2.3,
@@ -68,7 +69,7 @@
     "gantry_crane_certified": false
   },
   "grounding_corrosion": {
-    "facility": "Main Switchyard & Treated-Water Transmission Header",
+    "facility": "Example Switchyard D & Water Transmission Header",
     "yard_id": "SWYD-115KV-A",
     "soil_resistivity_ohm_m": 32.0,
     "measured_grid_resistance_ohm": 1.75,
@@ -90,8 +91,8 @@
     ]
   },
   "power_gen_access": {
-    "facility": "Carrollton Captive Power Complex",
-    "power_plant_id": "TURBINE-HALL-4",
+    "facility": "Example Power Station E",
+    "power_plant_id": "TURBINE-HALL-EXAMPLE",
     "online_generation_mw": 48.0,
     "peak_pumping_demand_mw": 41.0,
     "largest_unit_mw": 16.0,

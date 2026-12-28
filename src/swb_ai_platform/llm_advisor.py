@@ -33,7 +33,7 @@ def synthesize_summary(
     if enable_llm and api_key:
         prompt = (
             f"You are a principal Civil/EE/Mechanical plant reliability engineer at a municipal "
-            f"Sewerage & Water Board. Summarize the following diagnostic in 3 concise sentences "
+            f"water and sewer utility. Summarize the following diagnostic in 3 concise sentences "
             f"prioritizing safety, uptime, and cross-discipline coordination.\n\n"
             f"Module: {title}\nFacility: {facility}\nRisk: {risk_level.value} ({risk_score:.1f}/100)\n"
             f"Anomalies: {json.dumps(anomalies)}\n"

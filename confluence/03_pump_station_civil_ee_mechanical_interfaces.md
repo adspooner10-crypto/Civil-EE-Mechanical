@@ -2,7 +2,7 @@
 
 **Confluence Workspace:** Engineering  
 **Solution Module:** `src/swb_ai_platform/solutions/pump_interface_ai.py`  
-**Facility Context:** Sewerage & Water Board — Wastewater Headworks, Wet Wells & Drainage Pump Stations
+**Facility Context:** Municipal water and sewer utility — Wastewater Headworks, Wet Wells & Drainage Pump Stations
 
 ---
 

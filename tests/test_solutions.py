@@ -133,6 +133,7 @@ class TestSWBAISolutions(unittest.TestCase):
         )
         parsed = json.loads(cli_proc.stdout)
         self.assertEqual(len(parsed), 5)
+        self.assertIn("MADE-UP DATA", cli_proc.stderr)
 
         conf_proc = subprocess.run(
             [sys.executable, str(ROOT / "confluence" / "publish_to_confluence.py"), "--dry-run"],
@@ -142,6 +143,12 @@ class TestSWBAISolutions(unittest.TestCase):
             check=True,
         )
         self.assertEqual(conf_proc.stdout.count("[DRY-RUN]"), 5)
+
+    def test_sample_data_is_labelled_and_uses_example_names(self) -> None:
+        self.assertIn("made up", self.sample["_notice"])
+        for name, section in self.sample.items():
+            if name != "_notice":
+                self.assertTrue(section["facility"].startswith("Example "), section["facility"])
 
 
 if __name__ == "__main__":
