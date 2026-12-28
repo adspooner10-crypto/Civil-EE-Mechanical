@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "civil-ee-mechanical"
 version = "0.1.0"
-description = "Working AI solutions for Civil, Electrical (EE), and Mechanical engineering at Sewerage & Water Board facilities."
+description = "Working AI solutions for Civil, Electrical (EE), and Mechanical engineering at water and sewer utility facilities."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [

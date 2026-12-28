@@ -1,8 +1,10 @@
-# Civil / EE / Mechanical — Sewerage & Water Board AI Platform
+# Civil / EE / Mechanical — Water and Sewer Utility AI Platform
 
 > **Repository Naming Note:** GitHub repository names cannot contain `/` characters, so this repository is named `Civil-EE-Mechanical` to house the **Civil / EE / Mechanical** engineering AI solutions.
 
-Working, runnable AI diagnostic engines and Confluence documentation for the **Top 5 Civil–Electrical–Mechanical infrastructure domains** at a municipal Sewerage & Water Board (water treatment plants, wastewater headworks, drainage pumping stations, substations, and captive power stations).
+Working, runnable AI diagnostic engines and Confluence documentation for the **Top 5 Civil–Electrical–Mechanical infrastructure domains** at a municipal water and sewer utility (water treatment plants, wastewater headworks, drainage pumping stations, substations, and captive power stations).
+
+> **Made-up data.** Every facility, equipment ID and reading in this repo is fictional, including the HIGH and CRITICAL results you see when you run it. Nothing here describes a real utility or site. This is a demonstration, not engineering advice, so don't use it to make decisions about real equipment.
 
 ## The Five Working AI Solutions
 
@@ -18,10 +20,17 @@ Every solution produces a unified `SolutionReport` with risk scoring, anomaly de
 
 ## Quick Start
 
-### 1. Run all 5 AI engines on sample Sewerage & Water Board telemetry
+Install it first, with Python 3.10 or later:
+```bash
+pip install -e . uvicorn
+```
+
+### 1. Run all 5 AI engines on the made-up sample data
 ```bash
 PYTHONPATH=src python3 -m swb_ai_platform.cli
 ```
+
+The sample data carries a notice that it's made up, and the program prints that notice with the results. With `--json`, the notice goes to stderr so the JSON stays clean.
 
 ### 2. Run the automated test suite
 ```bash

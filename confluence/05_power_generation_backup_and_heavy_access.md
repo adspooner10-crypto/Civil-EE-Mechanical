@@ -2,12 +2,12 @@
 
 **Confluence Workspace:** Engineering  
 **Solution Module:** `src/swb_ai_platform/solutions/power_gen_access_ai.py`  
-**Facility Context:** Sewerage & Water Board — Power Stations, 25 Hz/60 Hz Turbines & Emergency Mobilization
+**Facility Context:** Municipal water and sewer utility — Power Stations, 25 Hz/60 Hz Turbines & Emergency Mobilization
 
 ---
 
 ## Executive Summary
-Large sewerage and water boards often operate captive steam/gas turbines, legacy 25 Hz / modern 60 Hz frequency changers, and standby diesel farms that must stay online during hurricanes. This AI engine integrates **N-1 storm-aware outage gating**, **turbine pedestal structural fatigue monitoring**, **cooling-water intake & fuel dike diagnostics**, and **heavy-haul access / overhead crane clearance verification**.
+Large water and sewer utilities often operate captive steam/gas turbines, legacy 25 Hz / modern 60 Hz frequency changers, and standby diesel farms that must stay online during hurricanes. This AI engine integrates **N-1 storm-aware outage gating**, **turbine pedestal structural fatigue monitoring**, **cooling-water intake & fuel dike diagnostics**, and **heavy-haul access / overhead crane clearance verification**.
 
 ---
 

@@ -2,7 +2,7 @@
 
 **Confluence Workspace:** Engineering  
 **Solution Module:** `src/swb_ai_platform/solutions/grounding_corrosion_ai.py`  
-**Facility Context:** Sewerage & Water Board — Switchyards, Buried Grounding Grids & Metallic Water Mains
+**Facility Context:** Municipal water and sewer utility — Switchyards, Buried Grounding Grids & Metallic Water Mains
 
 ---
 

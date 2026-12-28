@@ -2,7 +2,7 @@
 
 **Confluence Workspace:** Engineering  
 **Solution Module:** `src/swb_ai_platform/solutions/duct_bank_ai.py`  
-**Facility Context:** Sewerage & Water Board — Subsurface Power & SCADA Distribution
+**Facility Context:** Municipal water and sewer utility — Subsurface Power & SCADA Distribution
 
 ---
 

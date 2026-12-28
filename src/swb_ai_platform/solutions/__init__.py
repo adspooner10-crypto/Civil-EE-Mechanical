@@ -1,4 +1,4 @@
-"""Working AI solution engines for the Top 5 Sewerage & Water Board Civil/EE/Mechanical domains."""
+"""Working AI solution engines for the Top 5 water and sewer utility Civil/EE/Mechanical domains."""
 
 from swb_ai_platform.solutions.duct_bank_ai import DuctBankInput, analyze_duct_bank
 from swb_ai_platform.solutions.substation_envelope_ai import SubstationEnvelopeInput, analyze_substation_envelope

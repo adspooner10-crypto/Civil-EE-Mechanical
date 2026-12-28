@@ -1,9 +1,10 @@
-"""Unified CLI runner for the five Sewerage & Water Board Civil/EE/Mechanical AI solutions."""
+"""Unified CLI runner for the five water and sewer utility Civil/EE/Mechanical AI solutions."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from swb_ai_platform.models import SolutionReport
@@ -34,13 +35,17 @@ def run_all(telemetry_path: Path, enable_llm: bool = False) -> list[SolutionRepo
 
 def main() -> int:
     default_data = Path(__file__).resolve().parents[2] / "data" / "sample_plant_telemetry.json"
-    parser = argparse.ArgumentParser(description="Run Civil/EE/Mechanical AI diagnostics for Sewerage & Water Board assets.")
+    parser = argparse.ArgumentParser(description="Run Civil/EE/Mechanical AI diagnostics for water and sewer utility assets.")
     parser.add_argument("--data", type=Path, default=default_data, help="Path to telemetry JSON.")
     parser.add_argument("--json", action="store_true", dest="as_json", help="Emit machine-readable JSON.")
     parser.add_argument("--enable-llm", action="store_true", help="Use GEMINI_API_KEY if configured.")
     args = parser.parse_args()
 
     reports = run_all(args.data, enable_llm=args.enable_llm)
+    # The bundled sample file says it is made up. Show that with the results; stderr keeps --json parseable.
+    notice = json.loads(args.data.read_text(encoding="utf-8")).get("_notice")
+    if notice:
+        print(f"MADE-UP DATA: {notice}", file=sys.stderr if args.as_json else sys.stdout)
     if args.as_json:
         print(json.dumps([r.model_dump() for r in reports], indent=2))
         return 0
